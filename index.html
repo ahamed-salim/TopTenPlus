@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Ten Plus Tailors & Fabrics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <!-- ==================== NAVIGATION ==================== -->
+    <nav class="main-nav" id="mainNav">
+        <div class="brand">
+            ✂️ Top Ten <span>Plus</span>
+        </div>
+        <div class="nav-links">
+            <button onclick="showPage('dashboard')" class="active">📊 Dashboard</button>
+            <button onclick="showPage('measurement')">📏 Measurement</button>
+            <button onclick="showPage('order')">📦 Order</button>
+            <button onclick="showPage('payment')">💳 Payment</button>
+            <button onclick="showPage('invoice')">🧾 Invoice</button>
+            <button onclick="showPage('search')">🔍 Search</button>
+            <button onclick="showPage('reports')">📈 Reports</button>
+            <button onclick="showPage('settings')">⚙️ Settings</button>
+            <button onclick="logout()" class="logout-btn">🚪 Logout</button>
+        </div>
+    </nav>
+
+    <!-- ==================== LOGIN PAGE ==================== -->
+    <div id="page-login" class="page active">
+
+        <div class="login-wrapper">
+
+            <!-- ==================== LOGO ==================== -->
+            <div class="logo">
+                <img src="topten+logo.jpg" alt="Top Ten Plus Logo" class="logo-img" height="100">
+
+                <h1>Top Ten Plus</h1>
+
+                <p>Tailors &amp; Fabrics Ltd. </p>
+            </div>
+
+
+            <!-- ==================== AUTH TABS ==================== -->
+            <div class="auth-tabs">
+
+                <button id="tabLogin" class="active" type="button" onclick="switchAuthTab('login')">
+                    🔑 Sign In
+                </button>
+
+                <button id="tabRegister" type="button" onclick="switchAuthTab('register')">
+                    📝 Register
+                </button>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- ==================== LOGIN FORM ================= -->
+            <!-- ================================================= -->
+
+            <div id="loginFormContainer">
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+
+                        <label for="loginFullName">
+                            Full Name
+                        </label>
+
+                        <input type="text" id="loginFullName" placeholder="Enter your full name" required>
+
+                    </div>
+
+
+                    <!-- Email -->
+                    <div class="form-group">
+
+                        <label for="loginEmail">
+                            Email
+                        </label>
+
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required
+                            pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                            title="Please enter a valid email address">
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="form-group">
+
+                        <label for="loginPass">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input type="password" id="loginPass" placeholder="Enter your password" required>
+
+                            <button type="button" class="toggle-password"
+                                onclick="togglePassVisibility('loginPass', 'eyeIconLogin')"
+                                aria-label="Toggle password visibility">
+
+                                <svg id="eyeIconLogin" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+
+                                    <path
+                                        d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                                    </path>
+
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Login Button -->
+                    <button type="submit" class="btn-login">
+                        Sign In
+                    </button>
+
+
+                    <!-- Login Error -->
+                    <div id="loginError" class="login-error">
+                        ❌ Invalid credentials. Please try again.
+                    </div>
+
+                </form>
+
+
+                <!-- Switch to Register -->
+                <div class="auth-switch">
+
+                    Don't have an account?
+
+                    <a onclick="switchAuthTab('register')">
+                        Register
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- ================= REGISTER FORM ================= -->
+            <!-- ================================================= -->
+
+            <div id="registerFormContainer" style="display: none;">
+
+                <form id="registerForm" onsubmit="handleRegister(event)">
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+
+                        <label for="regFullName">
+                            Full Name
+                        </label>
+
+                        <input type="text" id="regFullName" placeholder="Enter your full name" required>
+
+                    </div>
+
+
+                    <!-- Email -->
+                    <div class="form-group">
+
+                        <label for="regEmail">
+                            Email
+                        </label>
+
+                        <input type="email" id="regEmail" placeholder="Enter your email" required>
+
+                    </div>
+
+
+                    <!-- Phone -->
+                    <div class="form-group">
+
+                        <label for="regPhone">
+                            Phone Number
+                        </label>
+
+                        <input type="tel" id="regPhone" placeholder="Enter your phone number">
+
+                    </div>
+
+
+                    <!-- ================= PASSWORD ================= -->
+
+                    <div class="form-group">
+
+                        <label for="regPass">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input type="password" id="regPass" placeholder="Create a password (min 6 chars)" required
+                                minlength="6">
+
+                            <button type="button" class="toggle-password"
+                                onclick="togglePassVisibility('regPass', 'eyeIconRegister')"
+                                aria-label="Toggle password visibility">
+
+                                <svg id="eyeIconRegister" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+
+                                    <path
+                                        d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                                    </path>
+
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================= CONFIRM PASSWORD ================= -->
+
+                    <div class="form-group">
+
+                        <label for="regConfirmPass">
+                            Confirm Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input type="password" id="regConfirmPass" placeholder="Confirm your password" required>
+
+                            <button type="button" class="toggle-password"
+                                onclick="togglePassVisibility('regConfirmPass', 'eyeIconConfirm')"
+                                aria-label="Toggle password visibility">
+
+                                <svg id="eyeIconConfirm" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+
+                                    <path
+                                        d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                                    </path>
+
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Register Button -->
+                    <button type="submit" class="btn-login">
+                        Create Account
+                    </button>
+
+
+                    <!-- Register Error -->
+                    <div id="registerError" class="register-error">
+                        ❌ Registration failed. Please try again.
+                    </div>
+
+
+                    <!-- Register Success -->
+                    <div id="registerSuccess" class="register-success">
+                        ✅ Registration successful! Please login.
+                    </div>
+
+                </form>
+
+
+                <!-- Switch to Login -->
+                <div class="auth-switch">
+
+                    Already have an account?
+
+                    <a onclick="switchAuthTab('login')">
+                        Sign In
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==================== DASHBOARD ==================== -->
+    <div id="page-dashboard" class="page">
+        <div class="container">
+            <h1>✂️ Top Ten Plus Tailors & Fabrics</h1>
+            <h2>📊 Dashboard Overview</h2>
+
+            <div class="summary">
+                <div class="card">
+                    <div class="icon">👥</div>
+                    <h3>Total Customers</h3>
+                    <h2 id="dashCustomers">0</h2>
+                </div>
+                <div class="card">
+                    <div class="icon">📋</div>
+                    <h3>Total Orders</h3>
+                    <h2 id="dashOrders">0</h2>
+                </div>
+                <div class="card">
+                    <div class="icon">💰</div>
+                    <h3>Total Income</h3>
+                    <h2 id="dashIncome">৳0</h2>
+                </div>
+                <div class="card">
+                    <div class="icon">⚠️</div>
+                    <h3>Total Due</h3>
+                    <h2 id="dashDue">৳0</h2>
+                </div>
+            </div>
+
+            <div class="box">
+                <h3>📌 Recent Orders</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Phone</th>
+                                <th>Dress</th>
+                                <th>Total</th>
+                                <th>Due</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashOrdersTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MEASUREMENT ==================== -->
+    <div id="page-measurement" class="page">
+        <div class="container">
+            <h1>✂️ Top Ten Plus Tailors & Fabrics</h1>
+            <h2>📏 Body Measurement</h2>
+
+            <form id="measureForm" onsubmit="saveMeasurement(event)">
+                <input type="text" id="mPhone" placeholder="📱 Customer Phone Number" required>
+                <select id="mDress">
+                    <option>Shirt</option>
+                    <option>Pant</option>
+                    <option>Suit</option>
+                    <option>Sherwani</option>
+                    <option>Panjabi</option>
+                    <option>Pajama</option>
+                    <option>School Dress (Boys)</option>
+                    <option>School Dress (Girls)</option>
+                    <option>Ladies Three Piece</option>
+                </select>
+                <input type="text" id="mChest" placeholder="Chest (inches)">
+                <input type="text" id="mWaist" placeholder="Waist (inches)">
+                <input type="text" id="mShoulder" placeholder="Shoulder (inches)">
+                <input type="text" id="mSleeve" placeholder="Sleeve Length (inches)">
+                <input type="text" id="mNeck" placeholder="Neck (inches)">
+                <input type="text" id="mHip" placeholder="Hip (inches)">
+                <input type="text" id="mLength" placeholder="Length (inches)">
+                <input type="text" id="mBottom" placeholder="Bottom (inches)">
+                <input type="text" id="mCollar" placeholder="Collar (inches)">
+                <input type="text" id="mCuff" placeholder="Cuff (inches)">
+                <textarea id="mNotes" placeholder="📝 Extra Notes"></textarea>
+                <button type="submit">💾 Save Measurement</button>
+            </form>
+
+            <hr>
+            <input type="text" id="mSearch" placeholder="🔍 Search by Phone Number" onkeyup="searchMeasurement()">
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Phone</th>
+                            <th>Dress</th>
+                            <th>Chest</th>
+                            <th>Waist</th>
+                            <th>Shoulder</th>
+                            <th>Sleeve</th>
+                        </tr>
+                    </thead>
+                    <tbody id="measurementTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ORDER ==================== -->
+    <div id="page-order" class="page">
+        <div class="container">
+            <h1>✂️ Top Ten Plus Tailors & Fabrics</h1>
+            <h2>📦 Create New Order</h2>
+
+            <form id="orderForm" onsubmit="saveOrder(event)">
+                <input type="text" id="oPhone" placeholder="📱 Customer Phone Number" required>
+                <input type="text" id="oDressCode" placeholder="🏷️ Dress Code (e.g., SH-001)" required>
+                <select id="oDressType">
+                    <option>Shirt</option>
+                    <option>Pant</option>
+                    <option>Suit</option>
+                    <option>Sherwani</option>
+                    <option>Panjabi</option>
+                    <option>Pajama</option>
+                    <option>School Dress (Boys)</option>
+                    <option>School Dress (Girls)</option>
+                    <option>Ladies Three Piece</option>
+                    <option>Salwar Kameez</option>
+                    <option>Blouse</option>
+                    <option>Lehenga</option>
+                </select>
+                <input type="number" id="oPieces" placeholder="🔢 Number of Pieces" min="1">
+                <label>📅 Order Date</label>
+                <input type="date" id="oOrderDate">
+                <label>📅 Delivery Date</label>
+                <input type="date" id="oDeliveryDate">
+                <select id="oFabric">
+                    <option>Customer Own Fabric</option>
+                    <option>Purchased From Shop</option>
+                    <option>Purchased Outside</option>
+                </select>
+                <input type="number" id="oTotal" placeholder="💰 Total Amount" min="0" step="0">
+                <input type="number" id="oAdvance" placeholder="💵 Advance Paid" min="0" step="0"
+                    oninput="calculateDue()">
+                <input type="number" id="oDue" placeholder="💳 Due Amount" readonly>
+                <button type="submit">💾 Save Order</button>
+            </form>
+
+            <hr>
+            <h2>📋 All Orders</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Phone</th>
+                            <th>Dress</th>
+                            <th>Code</th>
+                            <th>Delivery</th>
+                            <th>Total</th>
+                            <th>Due</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- ==================== PAYMENT PAGE ==================== -->
+    <div id="page-payment" class="page">
+        <div class="container">
+            <h1>✂️ Top Ten Plus Tailors & Fabrics</h1>
+            <h2>💳 Payment Management</h2>
+
+            <!-- Summary Cards -->
+            <div class="summary">
+                <div class="card">
+                    <div class="icon">💰</div>
+                    <h3>Total Bill</h3>
+                    <h2 id="totalBillCard">৳0</h2>
+                </div>
+                <div class="card">
+                    <div class="icon">💵</div>
+                    <h3>Total Paid</h3>
+                    <h2 id="totalPaidCard">৳0</h2>
+                </div>
+                <div class="card">
+                    <div class="icon">⚠️</div>
+                    <h3>Total Due</h3>
+                    <h2 id="totalDueCard">৳0</h2>
+                </div>
+                <div class="card">
+                    <div class="icon">📊</div>
+                    <h3>Pending</h3>
+                    <h2 id="pendingCount">0</h2>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Payment Form -->
+            <form id="paymentForm" onsubmit="savePayment(event)">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                    <div>
+                        <label>📱 Customer Phone Number</label>
+                        <input type="text" id="pPhone" placeholder="Enter phone number" required
+                            onchange="loadCustomerData()">
+                    </div>
+                    <div>
+                        <label>👤 Customer Name</label>
+                        <input type="text" id="pCustomerName" placeholder="Customer Name" readonly>
+                    </div>
+                    <div>
+                        <label>👗 Dress Type</label>
+                        <input type="text" id="pDressType" placeholder="Dress Type" readonly>
+                    </div>
+                    <div>
+                        <label>💰 Total Bill</label>
+                        <input type="number" id="pTotalBill" placeholder="Total Bill" readonly>
+                    </div>
+                    <div>
+                        <label>💵 Previous Paid</label>
+                        <input type="number" id="pPreviousPaid" placeholder="Previous Paid" min="0" step="0.01" required
+                            oninput="calculatePayment()">
+                    </div>
+                </div>
+                <div>
+                    <label>💵 Current Payment</label>
+                    <input type=" number" id="pCurrentPayment" placeholder="Enter amount" min="0" step="0.01" required
+                            oninput="calculatePayment()">
+                    </div>
+                    <div>
+                        <label>💵 Total Paid</label>
+                        <input type="number" id="pTotalPaid" placeholder="Total Paid" readonly>
+                    </div>
+                    <div>
+                        <label>💳 Due Amount</label>
+                        <input type="number" id="pDueAmount" placeholder="Due Amount" readonly>
+                    </div>
+                    <div>
+                        <label>💳 Payment Method</label>
+                        <select id="pPaymentMethod">
+                            <option value="Cash">💵 Cash</option>
+                            <option value="bKash">📱 bKash</option>
+                            <option value="Nagad">📱 Nagad</option>
+                            <option value="Rocket">📱 Rocket</option>
+                            <option value="Bank">🏦 Bank</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>🔢 Transaction ID</label>
+                        <input type="text" id="pTransactionId" placeholder="Transaction ID (if any)">
+                    </div>
+                    <div>
+                        <label>📅 Payment Date</label>
+                        <input type="date" id="pPaymentDate">
+                    </div>
+                    <div style="grid-column:span 2;">
+                        <label>📝 Payment Notes</label>
+                        <textarea id="pNotes" placeholder="Enter any notes" style="height:60px;"></textarea>
+                    </div>
+                </div>
+                <button type="submit" style="margin-top:15px;">💾 Save Payment</button>
+            </form>
+
+            <hr>
+
+            <!-- Search and Filter -->
+            <div style="display:flex;gap:15px;flex-wrap:wrap;">
+                <input type="text" id="pSearch" placeholder="🔍 Search by Phone Number" onkeyup="searchPayment()"
+                    style="flex:1;">
+                <select id="pStatusFilter" onchange="filterPayments()" style="flex:1;">
+                    <option value="All">📊 All Payments</option>
+                    <option value="Paid">✅ Paid</option>
+                    <option value="Partial">🟡 Partial</option>
+                    <option value="Due">🔴 Due</option>
+                </select>
+            </div>
+
+            <hr>
+
+            <!-- Payment Table -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Phone</th>
+                            <th>Name</th>
+                            <th>Dress</th>
+                            <th>Total</th>
+                            <th>Paid</th>
+                            <th>Due</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentTable">
+                        <tr>
+                            <td colspan="10" style="text-align:center;padding:30px;color:#94a3b8;">
+                                💳 No payments found. Add your first payment!
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- ==================== INVOICE PAGE ==================== -->
+    <div id="page-invoice" class="page">
+        <div class="invoice">
+            <div class="header">
+                <h1>✂️ Top Ten Plus Tailors & Fabrics</h1>
+                <p>Professional Tailoring Service</p>
+                <p>📞 Phone: <span id="shopPhoneDisplay">01XXXXXXXXX</span></p>
+                <p>📍 Address: <span id="shopAddressDisplay">Dhaka, Bangladesh</span></p>
+                <hr>
+            </div>
+
+            <div class="info">
+                <div>
+                    <h3>👤 Customer Information</h3>
+                    <p><b>Name:</b> <span id="invCustomerName">-</span></p>
+                    <p><b>Phone:</b> <span id="invCustomerPhone">-</span></p>
+                    <p><b>Address:</b> <span id="invCustomerAddress">-</span></p>
+                </div>
+                <div>
+                    <h3>📋 Order Information</h3>
+                    <p><b>Invoice No:</b> <span id="invInvoiceNo">-</span></p>
+                    <p><b>Order Date:</b> <span id="invOrderDate">-</span></p>
+                    <p><b>Delivery Date:</b> <span id="invDeliveryDate">-</span></p>
+                    <p><b>Fabric:</b> <span id="invFabric">-</span></p>
+                </div>
+            </div>
+
+            <hr>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dress Type</th>
+                            <th>Pieces</th>
+                            <th>Unit Price</th>
+                            <th>Total</th>
+                            <th>Paid</th>
+                            <th>Due</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="invDressType">-</td>
+                            <td id="invPieces">-</td>
+                            <td id="invUnitPrice">-</td>
+                            <td id="invTotalBill">-</td>
+                            <td id="invPaidAmount">-</td>
+                            <td id="invDueAmount">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <hr>
+            <div class="payment">
+                <h3>💳 Payment Details</h3>
+                <p><b>Payment Method:</b> <span id="invMethod">-</span></p>
+                <p><b>Transaction ID:</b> <span id="invTrx">-</span></p>
+                <p><b>Payment Date:</b> <span id="invPaymentDate">-</span></p>
+                <p><b>Status:</b> <span id="invStatus">-</span></p>
+                <p><b>Notes:</b> <span id="invNotes">-</span></p>
+            </div>
+
+            <hr>
+            <div class="footer">
+                <h2>🙏 Thank You</h2>
+                <p>For your business with Top Ten Plus Tailors & Fabrics</p>
+                <p style="font-size:12px;color:#94a3b8;margin-top:10px;">This is a computer generated invoice</p>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:20px;">
+                <button onclick="window.print()" class="no-print" style="flex:1;">🖨️ Print Invoice</button>
+                <button onclick="downloadInvoice()" class="no-print" style="flex:1;background:#16a34a;">📥 Download
+                    PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SEARCH ==================== -->
+    <div id="page-search" class="page">
+        <div class="container">
+            <h1>✂️ Top Ten Plus Tailors & Fabrics</h1>
+            <h2>🔍 Customer Phone Search</h2>
+            <input type="text" id="searchPhone" placeholder="📱 Enter Customer Phone Number">
+            <button onclick="searchCustomer()">🔍 Search</button>
+            <div id="searchResult"></div>
+        </div>
+    </div>
+
+    <!-- ==================== REPORTS ==================== -->
+    <div id="page-reports" class="page">
+        <div class="container">
+            <h1>✂️ Top Ten Plus Tailors & Fabrics</h1>
+            <h2>📈 Business Reports</h2>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Customers</h3>
+                    <h2 id="rTotalCustomers">0</h2>
+                </div>
+                <div class="card">
+                    <h3>Total Orders</h3>
+                    <h2 id="rTotalOrders">0</h2>
+                </div>
+                <div class="card">
+                    <h3>Total Income</h3>
+                    <h2 id="rTotalIncome">৳0</h2>
+                </div>
+                <div class="card">
+                    <h3>Total Due</h3>
+                    <h2 id="rTotalDue">৳0</h2>
+                </div>
+            </div>
+
+            <div class="report-box">
+                <h2>📋 Order Report</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Phone</th>
+                                <th>Dress</th>
+                                <th>Total</th>
+                                <th>Due</th>
+                                <th>Delivery Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rOrderReport"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="report-box">
+                <h2>💳 Payment Report</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Paid</th>
+                                <th>Method</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rPaymentReport"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <button onclick="window.print()" class="no-print">🖨️ Print Report</button>
+        </div>
+    </div>
+
+    <!-- ==================== SETTINGS ==================== -->
+    <div id="page-settings" class="page">
+        <div class="container">
+            <h1>✂️ Top Ten Plus Tailors & Fabrics</h1>
+            <h2>⚙️ System Settings</h2>
+
+            <div class="box">
+                <h3>🏪 Shop Information</h3>
+                <input type="text" id="shopName" placeholder="Shop Name">
+                <input type="text" id="shopPhone" placeholder="Shop Phone">
+                <input type="text" id="shopAddress" placeholder="Shop Address">
+                <button onclick="saveShop()">💾 Save Shop Information</button>
+            </div>
+
+            <div class="box">
+                <h3>🔐 Admin Settings</h3>
+                <input type="text" id="adminName" placeholder="Admin Name">
+                <input type="password" id="newPassword" placeholder="New Password">
+                <button onclick="changePassword()">🔑 Change Password</button>
+            </div>
+
+            <div class="box">
+                <h3>🎨 Appearance</h3>
+                <button onclick="enableDarkMode()">🌙 Dark Mode</button>
+                <button onclick="disableDarkMode()">☀️ Light Mode</button>
+            </div>
+
+            <div class="box">
+                <h3>💾 Data Management</h3>
+                <button onclick="backupData()">📥 Backup Data</button>
+                <button onclick="clearAllData()" style="background:#dc2626;">🗑️ Clear All Data</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
